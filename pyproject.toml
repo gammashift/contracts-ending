@@ -38,6 +38,7 @@ contracts-ending-mcp = "contracts_ending.mcp_server:main"
 
 [project.urls]
 Homepage = "https://gammashift.lu/tools/"
+Repository = "https://github.com/gammashift/contracts-ending"
 "Ready-made list" = "https://gammashift.lu/data/public-contracts-ending/"
 
 [tool.setuptools]

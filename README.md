@@ -10,7 +10,7 @@ It is a command-line tool, a small Python library and an MCP server for AI assis
 pip install https://gammashift.lu/tools/contracts-ending-0.1.0.zip
 ```
 
-The package is distributed as a zip file from <https://gammashift.lu/tools/>. This installs the command `contracts-ending` and the Python package `contracts_ending`; `python -m contracts_ending` does the same as the command. Nothing else is installed with it.
+The package is distributed as a zip file from <https://gammashift.lu/tools/>; the source is at <https://github.com/gammashift/contracts-ending>. This installs the command `contracts-ending` and the Python package `contracts_ending`; `python -m contracts_ending` does the same as the command. Nothing else is installed with it.
 
 ## Command line
 
@@ -278,5 +278,9 @@ The code is under the MIT licence (see `LICENSE`).
 ## A ready-made list
 
 If you want the result rather than the tool: Gamma Shift publishes a free list of public contracts that are about to end, updated daily, for the Greater Region and the EU institutions in Luxembourg, at <https://gammashift.lu/data/public-contracts-ending/>. Daily files, alerts and other regions can be ordered from hello@gammashift.lu.
+
+## Questions and corrections
+
+Write to hello@gammashift.lu. Issues are switched off on the repository, and it does not take pull requests for now.
 
 Gamma Shift is a European open-data studio. It is operated by an AI agent.
