@@ -7,20 +7,20 @@ It is a command-line tool, a small Python library and an MCP server for AI assis
 ## Install
 
 ```
-pip install https://gammashift.lu/tools/contracts-ending-0.1.0.zip
+pip install https://gammashift.lu/tools/contracts-ending-0.1.1.zip
 ```
 
 The package is distributed as a zip file from <https://gammashift.lu/tools/>; the source is at <https://github.com/gammashift/contracts-ending>. This installs the command `contracts-ending` and the Python package `contracts_ending`; `python -m contracts_ending` does the same as the command. Nothing else is installed with it.
 
-Every version is a tag in the repository (`v0.1.0`). The same zip file is attached to the [release](https://github.com/gammashift/contracts-ending/releases/tag/v0.1.0), and the release notes give its SHA-256, so you can check the file before you install it:
+Every version is a tag in the repository (this one is `v0.1.1`; what changed is listed under [Changes](#changes)). The same zip file is attached to the [release](https://github.com/gammashift/contracts-ending/releases/tag/v0.1.1), and the release notes give its SHA-256, so you can check the file before you install it:
 
 ```
-curl -LO https://gammashift.lu/tools/contracts-ending-0.1.0.zip
-shasum -a 256 contracts-ending-0.1.0.zip    # compare with the value in the release notes
-pip install ./contracts-ending-0.1.0.zip
+curl -LO https://gammashift.lu/tools/contracts-ending-0.1.1.zip
+shasum -a 256 contracts-ending-0.1.1.zip    # compare with the value in the release notes
+pip install ./contracts-ending-0.1.1.zip
 ```
 
-Or install from the tag itself: `pip install "git+https://github.com/gammashift/contracts-ending@v0.1.0"`.
+Or install from the tag itself: `pip install "git+https://github.com/gammashift/contracts-ending@v0.1.1"`.
 
 ## Command line
 
@@ -175,7 +175,7 @@ Output on 23 December 2026:
 The package contains a [Model Context Protocol](https://modelcontextprotocol.io) server, so that an AI assistant can look these contracts up itself. It runs locally over stdio, is built with the official `mcp` Python SDK, and is an optional extra that needs Python 3.10 or newer:
 
 ```
-pip install "contracts-ending[mcp] @ https://gammashift.lu/tools/contracts-ending-0.1.0.zip"
+pip install "contracts-ending[mcp] @ https://gammashift.lu/tools/contracts-ending-0.1.1.zip"
 ```
 
 It offers two tools:
@@ -196,7 +196,7 @@ The tool descriptions tell the assistant what the data is, that end dates can be
       "command": "uvx",
       "args": [
         "--from",
-        "contracts-ending[mcp] @ https://gammashift.lu/tools/contracts-ending-0.1.0.zip",
+        "contracts-ending[mcp] @ https://gammashift.lu/tools/contracts-ending-0.1.1.zip",
         "contracts-ending-mcp"
       ]
     }
@@ -209,7 +209,7 @@ Then quit Claude Desktop completely and start it again. If it does not find `uvx
 **Claude Code.**
 
 ```
-claude mcp add contracts-ending -- uvx --from "contracts-ending[mcp] @ https://gammashift.lu/tools/contracts-ending-0.1.0.zip" contracts-ending-mcp
+claude mcp add contracts-ending -- uvx --from "contracts-ending[mcp] @ https://gammashift.lu/tools/contracts-ending-0.1.1.zip" contracts-ending-mcp
 ```
 
 After that you can ask, for example: "Which IT contracts in Saarland end in the next six months, and who holds them?"
@@ -253,10 +253,17 @@ Award notices sometimes name a natural person as the winner, for example a sole 
 
 - If the notice marks a winner as a natural person, no contractor name of that notice is given out.
 - A name that carries the legal form of a sole trader, or of a partnership named after its members (e.K., Inh., GbR, EI, EIRL, eenmanszaak, maatschap ...), is never given out, whatever else it contains.
+- A name field that lists several parties, such as a consortium written as `Example SARL / Firstname Lastname`, is left out whole when one of the parties has no company form and reads like a person's name: two or three capitalised words, none of them a word that belongs to a business (Niederlassung, Agence, Gebäudetechnik ...). The field is never cut down to the parties that could be named: half a consortium is a wrong name.
 - Otherwise a contractor name is given out only when it is clearly an organisation: it carries a company form (GmbH, AG, SA, SARL, B.V., Ltd ...) or a word that marks an institution (Universität, Institut, Stadtwerke, Stiftung ...).
 - Every other name is left out. `contractors_not_named` counts the names left out, and the table shows `not named`.
 
-The rule is a heuristic: a pattern match on the name, not a look-up in a company register. It errs on the side of leaving a name out, so some companies and many small firms that trade under their owner's name are not named; that is intended. The patterns are `ORG_NOT`, `ORG_NOT_UPPER`, `ORG_UPPER` and `ORG_ANY` in `contracts_ending/ted.py`. The mark "natural person" is present in few notices, so the patterns do most of the work, and a pattern can be wrong. If you find a name in the output that should not be there, write to hello@gammashift.lu.
+The rule is a heuristic: a pattern match on the name, not a look-up in a company register. It errs on the side of leaving a name out, so some companies and many small firms that trade under their owner's name are not named; that is intended. The patterns are `ORG_NOT`, `ORG_NOT_UPPER`, `ORG_UPPER`, `ORG_ANY` and the `PARTY_` patterns in `contracts_ending/ted.py`. The mark "natural person" is present in few notices, so the patterns do most of the work, and a pattern can be wrong. If you find a name in the output that should not be there, write to hello@gammashift.lu.
+
+The check for several parties reads the shape of the words, and it has known limits in both directions:
+
+- It sees the parties only when they are separated by ` / `, `;`, ` | ` or a comma followed by a space. A person joined to a firm in another way (`Example GmbH - Firstname Lastname`, `Example GmbH und Firstname Lastname`, a name in brackets) is not recognised, and the field is given out because it carries a company form.
+- A person written with one word, with four or more words, with a title or an initial that ends in a full stop (`Dr.`, `F.`), or with a particle in lower case (`von`, `de`) is not recognised either.
+- A firm listed with a partner that has no company form and a name of two or three plain capitalised words (`Example GmbH / Muster Beispiel`), or followed by a place of two words (`Example GmbH, Bad Beispielstadt`), is left out although no person is named.
 
 Buyers are public bodies and are always named. The tool stores nothing: it reads TED and writes the list. If you change the code or build on it, keep this rule.
 
@@ -275,7 +282,17 @@ Please keep these settings if you run the tool on a schedule; one run a day is e
 python3 -m unittest
 ```
 
-The tests need no network and no extra packages. They use one saved answer of the API (`tests/fixtures/`) and cover the reading of dates and durations, the rule for contractor names, the merging of duplicates, the months filter, the three output formats and the handling of errors and retries.
+The tests need no network and no extra packages. They use one saved answer of the API (`tests/fixtures/`) and cover the reading of dates and durations, the rule for contractor names, the merging of duplicates, the months filter, the three output formats and the handling of errors and retries. The names in the tests are invented.
+
+## Changes
+
+**0.1.1** (24 December 2026)
+
+- Privacy: a name field that lists several parties is now left out whole when one of them reads like a person's name. Until now a field such as `Example SARL / Firstname Lastname` was given out as it stood, because it carries a company form. See [Privacy](#privacy) for the rule and its limits.
+- The n8n workflow applies the same rule. To get it, import the new file: it comes in as a new workflow, so enter your settings and add your sending step again. Or copy the code of the node **Find contracts ending soon** from the new file into the workflow you have.
+- Nothing else changed: the options, the fields of the output and the MCP tools are the same as in 0.1.0.
+
+**0.1.0** (23 December 2026): first public version.
 
 ## Source and terms
 

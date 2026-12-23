@@ -90,7 +90,7 @@ class WithoutTheSdk(unittest.TestCase):
         if sys.version_info < (3, 10):
             self.assertIn("needs Python 3.10 or newer", str(caught.exception))
         else:
-            self.assertIn('pip install "contracts-ending[mcp] @ https://gammashift.lu/tools/contracts-ending-0.1.0.zip"',
+            self.assertIn('pip install "contracts-ending[mcp] @ https://gammashift.lu/tools/contracts-ending-0.1.1.zip"',
                           str(caught.exception))
 
 

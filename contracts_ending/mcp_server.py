@@ -3,7 +3,7 @@
 It speaks the Model Context Protocol over stdio and is built with the official `mcp` Python SDK, which is an
 optional extra of this package and needs Python 3.10 or newer:
 
-    pip install "contracts-ending[mcp] @ https://gammashift.lu/tools/contracts-ending-0.1.0.zip"
+    pip install "contracts-ending[mcp] @ https://gammashift.lu/tools/contracts-ending-0.1.1.zip"
     contracts-ending-mcp            (or: python -m contracts_ending.mcp_server)
 
 The server class of the SDK is called MCPServer in mcp 2.x and FastMCP in mcp 1.x; both work here.

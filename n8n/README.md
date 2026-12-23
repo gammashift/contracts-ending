@@ -39,7 +39,7 @@ About `max_pages`: the default of 3 is enough for a first test, but it reads onl
 
 ## Test run
 
-Click **Execute workflow**. With the default settings the run takes about ten seconds. On 23 December 2026 it read 750 of 1,956 matching notices and returned 85 contracts. With a higher `max_pages` it read all 1,956 notices (8 pages) and returned 178 contracts.
+Click **Execute workflow**. With the default settings the run takes about ten seconds. On 24 December 2026 it read 750 of 1,956 matching notices and returned 86 contracts. With a higher `max_pages` it read all 1,956 notices (8 pages) and returned 179 contracts.
 
 Open **Contract list ends here** to see the list and **Send the summary** to see the message.
 
@@ -110,15 +110,16 @@ Which contracts are listed:
 
 The workflow reads award notices published since 1 January 2024, because older notices rarely state a duration in a usable form. Contracts below the EU value thresholds are usually not published in TED at all. Not every contract that ends is tendered again.
 
-The command-line tool `contracts-ending`, which is part of the same download (see the README in the main folder), applies the same rules. Run with its option `--services-and-supplies-only`, it gives the same list: on 23 December 2026 both returned the same 178 contracts for Saarland, with the same end dates, contractor names and values.
+The command-line tool `contracts-ending`, which is part of the same download (see the README in the main folder), applies the same rules. Run with its option `--services-and-supplies-only`, it gives the same list: on 24 December 2026 both returned the same 179 contracts for Saarland, with the same end dates, contractor names and values.
 
 ## Privacy
 
 Award notices can name natural persons, for example a self-employed winner. The workflow gives out a contractor's name only when it is clearly an organisation: when the name carries a company form (GmbH, AG, SA, SARL, Ltd, BV and so on) or is plainly an institution (a university, an association, a foundation, a bank).
 
-Two rules are stronger than that:
+Three rules are stronger than that:
 
 - A name that carries the legal form of a sole trader (e.K., Inh., EI, EIRL, eenmanszaak and the like) or of a partnership named after its members (GbR, maatschap) is never given out, whatever else it contains.
+- A name field that lists several parties, such as a consortium written as `Example SARL / Firstname Lastname`, is left out whole when one of the parties has no company form and reads like a person's name (two or three capitalised words, none of them a word that belongs to a business). The field is never cut down to the parties that could be named. This rule is new in version 0.1.1 of the project; its limits are listed in the "Privacy" section of the README in the main folder.
 - When a notice says that a winner is a natural person, no contractor name from that notice is given out at all.
 
 `contractors_not_shown` says how many names were left out, and the link leads to the official notice.
@@ -135,7 +136,7 @@ If TED does not answer, the request node tries once more after 5 seconds and the
 
 ## Tested
 
-Tested on n8n 3.7.5 (the official Docker image `n8nio/n8n`) on 23 December 2026: the file was imported and executed from the command line against the live TED API, once with the default settings and once with `max_pages` set to 60. It has not been tested on other versions.
+Tested on n8n 3.7.5 (the official Docker image `n8nio/n8n`) on 24 December 2026: the file was imported and executed from the command line against the live TED API, once with the default settings and once with `max_pages` set to 60. It has not been tested on other versions.
 
 ## Source and terms
 

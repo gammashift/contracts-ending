@@ -8,7 +8,7 @@ import unittest
 
 from contracts_ending import ending_soon, is_organisation, parse_notice
 from contracts_ending.output import to_csv, to_json, to_table
-from contracts_ending.ted import ORG_NOT, ORG_NOT_UPPER, Result
+from contracts_ending.ted import ORG_ANY, ORG_NOT, ORG_NOT_UPPER, ORG_UPPER, Result
 
 from .support import TODAY, notice
 
@@ -110,6 +110,94 @@ class SoleTradersAndPartnerships(unittest.TestCase):
         self.assertEqual(result.contracts[0]["contractors_not_named"], len(self.DROPPED))
         for text in (to_table(result), to_csv(result), to_json(result)):
             for word in ("Mustermann", "Exemple", "Voorbeeld", "Blumenhaus", "Musterbau"):
+                self.assertNotIn(word, text)
+        self.assertIn("not named", to_table(result))
+
+
+class SeveralParties(unittest.TestCase):
+    """A name field that lists several parties is left out whole when one of them reads like a person's name."""
+    DROPPED = ("Groupement Exemple Architecture SARL (mandataire) / Prénom Exemple / Marie-Claire Modèle",   # a firm and two people
+               "Prénom Exemple / S.A.S Exemple Ingénierie / Jean-Pierre Modèle",                             # person / firm / person
+               "Example GmbH, Firstname Lastname",                                                           # firm, person
+               "Firstname Lastname; Example AG",
+               "Exemple SA | Prénom Nom Exemple",
+               "ARGE Erika Mustermann / Beispiel Bau GmbH",
+               "Exemple SARL (mandataire) / Prénom Exemple (cotraitant)",
+               "Bietergemeinschaft Beispiel GmbH, Max Mustermann (federführend)",
+               "Voorbeeld B.V. / Voornaam O'Voorbeeld")
+    KEPT = ("Beispiel Hoch- und Tiefbau GmbH / Muster Asphalt-und Straßenbau",   # "Asphalt-und" is no word of a person's name
+            "Example GmbH, Mustermann Gebäudetechnik",                           # a word that ends like a trade
+            "Exemple SARL / Exemple Services",
+            "Beispiel AG, Beispielstadt Gebäudereinigung",
+            "Example AG, IB Beispielstadt",                                      # an acronym leads
+            "Beispiel GmbH, NL Beispielstadt",
+            "Example GmbH, Zweigniederlassung Beispielstadt",                    # a branch
+            "Exemple SA, Agence Nord",
+            "Beispiel GmbH, Fachbereich Planung",
+            "Beispiel, Muster & Partner GmbH",                                   # a comma inside one firm's name
+            "Example GmbH / Beispiel AG / Exemple SARL",                         # every party carries a company form
+            "Groupement Exemple SARL / Exemple Ingénierie SAS")
+
+    def test_a_field_with_a_person_among_its_parties_is_left_out_whole(self):
+        for name in self.DROPPED:
+            self.assertFalse(is_organisation(name), name)
+
+    def test_each_of_them_carries_a_company_form_somewhere(self):
+        # that is why the company forms alone are not enough: before this rule each of these fields was given out
+        for name in self.DROPPED:
+            self.assertTrue(ORG_UPPER.search(name) or ORG_ANY.search(name), name)
+            self.assertFalse(ORG_NOT.search(name) or ORG_NOT_UPPER.search(name), name)
+
+    def test_firms_branches_and_trades_are_kept(self):
+        for name in self.KEPT:
+            self.assertTrue(is_organisation(name), name)
+
+    def test_one_party_alone_is_judged_as_before(self):
+        self.assertTrue(is_organisation("Example GmbH"))
+        self.assertTrue(is_organisation("Groupement Exemple SARL"))
+        self.assertFalse(is_organisation(PERSON))
+        self.assertFalse(is_organisation("Groupement Prénom Exemple"))
+
+    def test_the_separators(self):
+        for separator in (" / ", ";", "; ", " | ", ", "):
+            self.assertFalse(is_organisation("Example GmbH" + separator + PERSON), separator)
+        # a slash or a bar without spaces around it, and a comma without a space after it, do not separate parties
+        for name in ("Example GmbH/Firstname Lastname", "Example GmbH|Firstname Lastname", "Example GmbH,Firstname Lastname"):
+            self.assertTrue(is_organisation(name), name)
+
+    def test_what_makes_a_party_read_like_a_person(self):
+        for party in ("Firstname Lastname", "Firstname Middlename Lastname", "Jean-Pierre Exemple", "Voornaam O'Voorbeeld",
+                      "Prénom Exemple (cotraitant)", "ARGE Firstname Lastname", "Grpt Prénom Exemple"):
+            self.assertFalse(is_organisation("Example GmbH, " + party), party)
+        for party in ("Lastname",                                   # one word
+                      "Firstname Middlename Othername Lastname",    # four words
+                      "firstname lastname",                         # not capitalised
+                      "Firstname Lastname 2",                       # a digit
+                      "Muster Asphalt-und Straßenbau", "Hoch- und Tiefbau",
+                      "Mustermann Elektrotechnik", "Beispielstadt Stadtverwaltung", "Muster Logistik", "Exemple Consulting",
+                      "Agence Nord", "Bureau Exemple", "Atelier Exemple", "Abteilung Planung", "Region West",
+                      "IB Beispielstadt", "NL Beispielstadt", "ÄB Beispielstadt"):
+            self.assertTrue(is_organisation("Example GmbH, " + party), party)
+
+    def test_a_field_is_never_cut_down_to_its_good_parts(self):
+        raw = notice("796747-2025")
+        raw["winner-name"] = {"deu": ["Example GmbH"] + list(self.DROPPED) + list(self.KEPT)}
+        raw.pop("winner-person", None)
+        row = parse_notice(raw)
+        self.assertEqual(row["contractors"], ["Example GmbH"] + list(self.KEPT))
+        self.assertEqual(row["contractors_not_named"], len(self.DROPPED))
+        for word in ("Prénom", "Modèle", "Firstname", "Lastname", "Erika", "Voornaam", "Architecture", "Bau GmbH"):
+            self.assertNotIn(word, repr(row))   # neither the people nor the firms they were listed with
+
+    def test_no_output_format_shows_a_field_that_was_left_out(self):
+        raw = notice("796747-2025")
+        raw["winner-name"] = {"deu": list(self.DROPPED)}
+        raw.pop("winner-person", None)
+        result = result_of([raw])
+        self.assertEqual(result.contracts[0]["contractors"], [])
+        self.assertEqual(result.contracts[0]["contractors_not_named"], len(self.DROPPED))
+        for text in (to_table(result), to_csv(result), to_json(result)):
+            for word in ("Prénom", "Modèle", "Firstname", "Lastname", "Mustermann", "Voornaam", "Exemple", "Voorbeeld", "Example"):
                 self.assertNotIn(word, text)
         self.assertIn("not named", to_table(result))
 

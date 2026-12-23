@@ -57,6 +57,25 @@ ORG_ANY = re.compile(r"(gmbh|mbh\b|s\.\s?a\.|s\.\s?à\s?r\.\s?l|s\.\s?a\s?r\.\s?
 ORG_NOT = re.compile(r"(\be?gbr\b|(?<![.\w])e\.\s?k(?:fm|fr)?\b(?!\.\w)|(?<![.\w])e\.\s?u\.(?![\w.]|\s?\w\.)|\binh\.|\binhaber(?:in)?\b|einzelunternehm|einzelfirma|entreprise individuelle|entrepreneur individuel|eenmanszaak|\bmaatschap\b|ditta individuale|impresa individuale)", re.I)
 ORG_NOT_UPPER = re.compile(r"(?<![A-Za-zÀ-ÿ.\-])(EI|EIRL)(?![A-Za-zÀ-ÿ.\-])")
 
+# Checked second: a name field that lists several parties ("Example SARL / Firstname Lastname", "Example GmbH,
+# Firstname Lastname", a consortium of a firm and two named people). The parties are separated by " / ", ";", " | "
+# or ", ". If one of them has no company form and reads like a person's name (two or three capitalised words, none
+# of them a word that belongs to a business), the whole field is left out. A field is never cut down to its "good"
+# parts: half a consortium is a wrong name. A leading word for a consortium (Groupement, ARGE ...) and a role in
+# brackets ("(mandataire)") are set aside before the words are counted.
+PARTY_SEP = re.compile(r"\s/\s|;|\s\|\s|,\s")
+PARTY_LEAD = re.compile(r"^(groupement|grpt|arge|bietergemeinschaft|bige|consortium|soci[eé]t[eé] momentan[eé]e|sm|a\.?m\.?)\s+", re.I)
+PARTY_ROLE = re.compile(r"\((?:mandataire|co-?traitant|federführend|lead)\)", re.I)
+# A word of a person's name: "Firstname", "Jean-Pierre", "O'Example". Not "Hoch-" and not "Asphalt-und".
+PARTY_WORD = re.compile(r"^[A-ZÀ-Ý][A-Za-zà-ÿ'’]+(?:-[A-ZÀ-Ý][A-Za-zà-ÿ'’]+)*$")
+# Words that end like a trade ("Gebäudetechnik", "Straßenbau") or name a branch, a department or a compass point
+# are not part of a person's name: "Example GmbH, Niederlassung Beispielstadt" stays.
+TRADE_END = re.compile(r"(bau|technik|services?|handel|zentrum|dienste?|betriebe?|verwaltung|planung|logistik|reinigung|beratung|consult(ing)?|systeme|gesellschaft)$", re.I)
+NOT_A_NAME = frozenset("""niederlassung zweigniederlassung agence agency etablissement établissement division branch bereich
+    direktion standort fachbereich betriebsstätte akademie gruppe group büro bureau studio atelier hotel verkauf werkstätten
+    département departement abteilung office region région architectes architekten architects ingenieure ingénieurs consulting
+    service services travaux solutions technologies scientific systems systèmes systeme nord sud süd est ouest west ost mitte""".split())
+
 DAYS = {"DAY": 1, "WEEK": 7, "MONTH": 30.44, "YEAR": 365.25}
 # The keys of a contract in the list, in the order they are written out.
 COLUMNS = ["end", "end_is_estimate", "days_left", "buyer", "buyer_city", "buyer_country", "subject",
@@ -336,15 +355,31 @@ def _days(notice: Dict[str, Any], name: str) -> List[str]:
     return sorted({d for d in (_day(x) for x in _all(notice.get(name))) if d})
 
 
+def _has_company_form(text: str) -> bool:
+    return bool(ORG_UPPER.search(text) or ORG_ANY.search(text))
+
+
+def _reads_like_a_person(party: str) -> bool:
+    """One party of a name field that lists several: two or three capitalised words, none of them a business word."""
+    words = PARTY_LEAD.sub("", PARTY_ROLE.sub("", party).strip()).split()
+    if not 2 <= len(words) <= 3 or (words[0].isupper() and len(words[0]) <= 3):   # "IB Beispielstadt": an acronym leads
+        return False
+    return all(PARTY_WORD.match(w) and w.lower() not in NOT_A_NAME and not TRADE_END.search(w) for w in words)
+
+
 def is_organisation(name: str) -> bool:
     """True when a contractor name may be given out: it carries a company form or is plainly an institution.
 
-    False for every other name, and always False for a sole trader or a partnership named after its members.
+    False for every other name; always False for a sole trader or a partnership named after its members; and
+    False for a field that lists several parties when one of them reads like a person's name.
     The rule is a heuristic that errs on the side of leaving a name out.
     """
     if ORG_NOT.search(name) or ORG_NOT_UPPER.search(name):
         return False
-    return bool(ORG_UPPER.search(name) or ORG_ANY.search(name))
+    parties = [x.strip() for x in PARTY_SEP.split(name) if x.strip()]
+    if len(parties) > 1 and any(_reads_like_a_person(x) for x in parties if not _has_company_form(x)):
+        return False
+    return _has_company_form(name)
 
 
 def _durations(notice: Dict[str, Any]) -> List[float]:
