@@ -12,6 +12,16 @@ pip install https://gammashift.lu/tools/contracts-ending-0.1.0.zip
 
 The package is distributed as a zip file from <https://gammashift.lu/tools/>; the source is at <https://github.com/gammashift/contracts-ending>. This installs the command `contracts-ending` and the Python package `contracts_ending`; `python -m contracts_ending` does the same as the command. Nothing else is installed with it.
 
+Every version is a tag in the repository (`v0.1.0`). The same zip file is attached to the [release](https://github.com/gammashift/contracts-ending/releases/tag/v0.1.0), and the release notes give its SHA-256, so you can check the file before you install it:
+
+```
+curl -LO https://gammashift.lu/tools/contracts-ending-0.1.0.zip
+shasum -a 256 contracts-ending-0.1.0.zip    # compare with the value in the release notes
+pip install ./contracts-ending-0.1.0.zip
+```
+
+Or install from the tag itself: `pip install "git+https://github.com/gammashift/contracts-ending@v0.1.0"`.
+
 ## Command line
 
 IT services and software (CPV 72 and 48) performed in Saarland (NUTS code DEC), ending within the next 12 months. Run on 23 December 2026; `--limit 6` shows the first six lines:
@@ -277,7 +287,9 @@ The code is under the MIT licence (see `LICENSE`).
 
 ## A ready-made list
 
-If you want the result rather than the tool: Gamma Shift publishes a free list of public contracts that are about to end, updated daily, for the Greater Region and the EU institutions in Luxembourg, at <https://gammashift.lu/data/public-contracts-ending/>. Daily files, alerts and other regions can be ordered from hello@gammashift.lu.
+If you want the result rather than the tool: Gamma Shift publishes a free list of public contracts that are about to end, updated daily, for the Greater Region and the EU institutions in Luxembourg, at <https://gammashift.lu/data/public-contracts-ending/>, with a page for each area and each sector, for example [IT and telecoms](https://gammashift.lu/data/public-contracts-ending/it-telecoms/).
+
+Other countries, regions or sectors, a daily file or an alert when a contract enters your window can be ordered from hello@gammashift.lu: from EUR 49 for a one-off file and from EUR 29 a month for a daily file or an alert. You get a free sample and a written quote first.
 
 ## Questions and corrections
 
