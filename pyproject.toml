@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "contracts-ending"
+version = "0.1.0"
+description = "Find public contracts in the EU that are about to end, from the award notices in TED."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Gamma Shift", email = "hello@gammashift.lu" }]
+keywords = ["public procurement", "tenders", "TED", "open data", "European Union", "MCP"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Other Audience",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business",
+]
+dependencies = []
+
+[project.optional-dependencies]
+# The MCP server. The core and the command line need nothing but Python.
+mcp = ["mcp>=1.30; python_version >= '3.10'"]
+
+[project.scripts]
+contracts-ending = "contracts_ending.cli:main"
+contracts-ending-mcp = "contracts_ending.mcp_server:main"
+
+[project.urls]
+Homepage = "https://gammashift.lu/tools/"
+"Ready-made list" = "https://gammashift.lu/data/public-contracts-ending/"
+
+[tool.setuptools]
+packages = ["contracts_ending"]

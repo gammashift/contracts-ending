@@ -1,0 +1,749 @@
+{
+ "iterationNextToken": null,
+ "notices": [
+  {
+   "buyer-city": {
+    "mul": [
+     "Frankfurt/Main"
+    ]
+   },
+   "buyer-country": [
+    "DEU"
+   ],
+   "buyer-name": {
+    "deu": [
+     "Bundesagentur für Arbeit, Regionales Einkaufszentrum Südwest"
+    ]
+   },
+   "classification-cpv": [
+    "80400000",
+    "80400000",
+    "80400000"
+   ],
+   "contract-conclusion-date": [
+    "2026-12-18+01:00",
+    "2026-12-18+01:00"
+   ],
+   "contract-duration-end-date-lot": [
+    "2028-04-26+02:00",
+    "2027-09-19+02:00"
+   ],
+   "contract-duration-start-date-lot": [
+    "2027-01-25+01:00",
+    "2027-01-25+01:00"
+   ],
+   "contract-nature": [
+    "services",
+    "services",
+    "services"
+   ],
+   "framework-agreement-lot": [
+    "fa-wo-rc",
+    "fa-wo-rc"
+   ],
+   "identifier-lot": [
+    "LOT-0001",
+    "LOT-0002"
+   ],
+   "main-classification-proc": [
+    "80400000"
+   ],
+   "place-of-performance": [
+    "DEZZZ",
+    "DEU",
+    "DEC04",
+    "DEB22",
+    "DEU",
+    "DEU"
+   ],
+   "publication-date": "2026-12-21+01:00",
+   "publication-number": "888995-2026",
+   "title-lot": {
+    "deu": [
+     "401-26-45ind-50395",
+     "401-26-45ind-50395"
+    ]
+   },
+   "title-proc": {
+    "deu": "REZ SW 45ind AA Saarland"
+   },
+   "total-value-cur": [
+    "EUR"
+   ],
+   "winner-name": {
+    "deu": [
+     "momentum. IBOI GmbH u. Co. KG",
+     "momentum. IBOI GmbH u. Co. KG"
+    ]
+   }
+  },
+  {
+   "buyer-city": {
+    "mul": [
+     "Saarbrücken"
+    ]
+   },
+   "buyer-country": [
+    "DEU"
+   ],
+   "buyer-name": {
+    "deu": [
+     "Entsorgungsverband Saar"
+    ]
+   },
+   "classification-cpv": [
+    "71320000",
+    "71320000"
+   ],
+   "contract-conclusion-date": [
+    "2026-12-14+01:00"
+   ],
+   "contract-nature": [
+    "services",
+    "services"
+   ],
+   "framework-agreement-lot": [
+    "none"
+   ],
+   "identifier-lot": [
+    "LOT-0001"
+   ],
+   "main-classification-proc": [
+    "71320000"
+   ],
+   "place-of-performance": [
+    "DEC06",
+    "DEU",
+    "DEC06",
+    "DEU"
+   ],
+   "publication-date": "2026-12-18+01:00",
+   "publication-number": "880801-2026",
+   "title-lot": {
+    "deu": [
+     "Fachplanung Technische Ausrüstung nach Teil 4, Abschnitt 2 HOAI"
+    ]
+   },
+   "title-proc": {
+    "deu": "Planungsleistung der Fachplanung Technische Ausrüstung für den Umbau der Kläranlage Remmesweiler"
+   },
+   "total-value-cur": [
+    "EUR"
+   ],
+   "winner-name": {
+    "deu": [
+     "PCE GmbH"
+    ]
+   }
+  },
+  {
+   "buyer-city": {
+    "mul": [
+     "Saarbrücken"
+    ]
+   },
+   "buyer-country": [
+    "DEU"
+   ],
+   "buyer-name": {
+    "deu": [
+     "Regionalverband Saarbrücken - Zentrales Vergabemanagement"
+    ]
+   },
+   "classification-cpv": [
+    "45261215",
+    "45261215"
+   ],
+   "contract-conclusion-date": [
+    "2026-12-11+01:00"
+   ],
+   "contract-duration-end-date-lot": [
+    "2027-09-13+02:00"
+   ],
+   "contract-duration-start-date-lot": [
+    "2026-11-02+01:00"
+   ],
+   "contract-nature": [
+    "works",
+    "works"
+   ],
+   "framework-agreement-lot": [
+    "none"
+   ],
+   "identifier-lot": [
+    "LOT-0000"
+   ],
+   "main-classification-proc": [
+    "45261215"
+   ],
+   "place-of-performance": [
+    "DEC01",
+    "DEU",
+    "DEC01",
+    "DEU"
+   ],
+   "publication-date": "2026-12-14+01:00",
+   "publication-number": "867362-2026",
+   "title-lot": {
+    "deu": [
+     "Photovoltaikanlage 1. BA - BBZ Völklingen"
+    ]
+   },
+   "title-proc": {
+    "deu": "Photovoltaikanlage 1. BA - BBZ Völklingen"
+   },
+   "total-value-cur": [
+    "EUR"
+   ],
+   "winner-name": {
+    "deu": [
+     "KLE Energie GmbH"
+    ]
+   }
+  },
+  {
+   "buyer-city": {
+    "mul": [
+     "Neunkirchen"
+    ]
+   },
+   "buyer-country": [
+    "DEU"
+   ],
+   "buyer-name": {
+    "deu": [
+     "Kreisstadt Neunkirchen"
+    ]
+   },
+   "classification-cpv": [
+    "45313100",
+    "45313100"
+   ],
+   "contract-conclusion-date": [
+    "2026-11-19+01:00"
+   ],
+   "contract-duration-end-date-lot": [
+    "2027-10-20+02:00"
+   ],
+   "contract-duration-start-date-lot": [
+    "2027-05-10+02:00"
+   ],
+   "contract-nature": [
+    "works",
+    "works"
+   ],
+   "framework-agreement-lot": [
+    "none"
+   ],
+   "identifier-lot": [
+    "LOT-0000"
+   ],
+   "main-classification-proc": [
+    "45313100"
+   ],
+   "place-of-performance": [
+    "DEC03",
+    "DEU",
+    "DEC03",
+    "DEU"
+   ],
+   "publication-date": "2026-11-30+01:00",
+   "publication-number": "831739-2026",
+   "title-lot": {
+    "deu": [
+     "NB GGTS Fernstraße - Aufzugsanlage"
+    ]
+   },
+   "title-proc": {
+    "deu": "NB GGTS Fernstraße - Aufzugsanlage"
+   },
+   "total-value-cur": [
+    "EUR"
+   ],
+   "winner-name": {
+    "deu": [
+     "TK Aufzüge GmbH"
+    ]
+   }
+  },
+  {
+   "buyer-city": {
+    "mul": [
+     "Saarbrücken"
+    ]
+   },
+   "buyer-country": [
+    "DEU"
+   ],
+   "buyer-name": {
+    "deu": [
+     "Universität des Saarlandes - Dezernat Zentrale Beschaffung und Dienste"
+    ]
+   },
+   "classification-cpv": [
+    "42961100",
+    "30144400",
+    "42961100",
+    "30144400"
+   ],
+   "contract-conclusion-date": [
+    "2026-04-27+02:00"
+   ],
+   "contract-duration-end-date-lot": [
+    "2027-09-30+02:00"
+   ],
+   "contract-duration-start-date-lot": [
+    "2026-10-01+02:00"
+   ],
+   "contract-nature": [
+    "supplies",
+    "supplies"
+   ],
+   "framework-agreement-lot": [
+    "fa-wo-rc"
+   ],
+   "identifier-lot": [
+    "LOT-0000"
+   ],
+   "main-classification-proc": [
+    "42961100"
+   ],
+   "place-of-performance": [
+    "DEC01",
+    "DEU",
+    "DEC05",
+    "DEC01",
+    "DEC01",
+    "DEC01",
+    "DEC01",
+    "DEC01",
+    "DEC01",
+    "DEU",
+    "DEU",
+    "DEU",
+    "DEU",
+    "DEU",
+    "DEU",
+    "DEU"
+   ],
+   "publication-date": "2026-04-28+02:00",
+   "publication-number": "290689-2026",
+   "renewal-maximum-lot": [
+    "1"
+   ],
+   "title-lot": {
+    "deu": [
+     "Rahmenvertrag für mechatronische Schließzylinder"
+    ]
+   },
+   "title-proc": {
+    "deu": "Rahmenvertrag für mechatronische Schließzylinder"
+   },
+   "total-value-cur": [
+    "EUR"
+   ],
+   "winner-name": {
+    "deu": [
+     "DoS-Com Kommunikationstechnik GmbH"
+    ]
+   }
+  },
+  {
+   "buyer-city": {
+    "mul": [
+     "Saarbrücken"
+    ]
+   },
+   "buyer-country": [
+    "DEU"
+   ],
+   "buyer-name": {
+    "deu": [
+     "Das Saarland, vertr. d.d. Ministerium für Wirtschaft, Innovation Digitales und Energie, vertr. d.d. IT-Dienstleistungszentrum (IT-DLZ)"
+    ]
+   },
+   "classification-cpv": [
+    "72000000",
+    "72000000"
+   ],
+   "contract-conclusion-date": [
+    "2025-07-24+02:00"
+   ],
+   "contract-duration-end-date-lot": [
+    "2027-06-30+02:00"
+   ],
+   "contract-duration-start-date-lot": [
+    "2025-08-01+02:00"
+   ],
+   "contract-nature": [
+    "services",
+    "services"
+   ],
+   "framework-agreement-lot": [
+    "fa-wo-rc"
+   ],
+   "identifier-lot": [
+    "LOT-0001"
+   ],
+   "main-classification-proc": [
+    "72000000"
+   ],
+   "place-of-performance": [
+    "DEC01",
+    "DEU",
+    "DEC01",
+    "DEU"
+   ],
+   "publication-date": "2025-12-02+01:00",
+   "publication-number": "796747-2025",
+   "renewal-maximum-lot": [
+    "2"
+   ],
+   "title-lot": {
+    "deu": [
+     "Fach- und Systemadministration des bestehenden Fördermittelinformationssystems für das Land Saarland"
+    ]
+   },
+   "title-proc": {
+    "deu": "Fach- und Systemadministration des bestehenden Fördermittelinformationssystems für das Land Saarland"
+   },
+   "total-value": 0.01,
+   "total-value-cur": [
+    "EUR"
+   ],
+   "winner-name": {
+    "deu": [
+     "PASS System Management AG"
+    ]
+   }
+  },
+  {
+   "buyer-city": {
+    "mul": [
+     "Saarbrücken"
+    ]
+   },
+   "buyer-country": [
+    "DEU"
+   ],
+   "buyer-name": {
+    "deu": [
+     "Entsorgungsverband Saar"
+    ]
+   },
+   "classification-cpv": [
+    "71320000",
+    "71320000"
+   ],
+   "contract-conclusion-date": [
+    "2025-03-31+02:00"
+   ],
+   "contract-duration-period-lot": [
+    {
+     "unit": "MONTH",
+     "value": "48"
+    }
+   ],
+   "contract-nature": [
+    "services",
+    "services"
+   ],
+   "duration-period-value-lot": [
+    "48"
+   ],
+   "framework-agreement-lot": [
+    "none"
+   ],
+   "identifier-lot": [
+    "LOT-0001"
+   ],
+   "main-classification-proc": [
+    "71320000"
+   ],
+   "place-of-performance": [
+    "DEC04",
+    "DEU",
+    "DEC04",
+    "DEU"
+   ],
+   "publication-date": "2025-04-17+02:00",
+   "publication-number": "253613-2025",
+   "title-lot": {
+    "deu": [
+     "Fachplanungsleistungen Technische Ausrüstung (KG 440, KG 470, KG 480) nach Teil 4 Abschnitt 2 HOAI einschließlich Objektplanungsleistungen Ingenieurbauwerke (KG 300) nach Teil 3 Abschnitt 3 HOAI"
+    ]
+   },
+   "title-proc": {
+    "deu": "Fachplanungsleistungen der Technischen Ausrüstung für die Erneuerung der Gebläse auf den Kläranlagen Nohfelden (100), Dillingen (370), Saarwellingen (381), Büschfeld (440)"
+   },
+   "winner-name": {
+    "deu": [
+     "BITControl GmbH"
+    ]
+   }
+  },
+  {
+   "buyer-city": {
+    "mul": [
+     "Saarbrücken"
+    ]
+   },
+   "buyer-country": [
+    "DEU"
+   ],
+   "buyer-name": {
+    "deu": [
+     "Land Saarland - Ministerium für Bildung und Kultur"
+    ]
+   },
+   "classification-cpv": [
+    "72000000",
+    "72000000",
+    "72000000"
+   ],
+   "contract-conclusion-date": [
+    "2024-12-12+01:00"
+   ],
+   "contract-nature": [
+    "services",
+    "services"
+   ],
+   "framework-agreement-lot": [
+    "none"
+   ],
+   "identifier-lot": [
+    "LOT-0001"
+   ],
+   "main-classification-proc": [
+    "72000000"
+   ],
+   "place-of-performance": [
+    "DEC01",
+    "DEU",
+    "DEC01",
+    "DEU"
+   ],
+   "publication-date": "2025-01-06+01:00",
+   "publication-number": "4659-2025",
+   "title-lot": {
+    "deu": [
+     "Nachfolgelösung für den OSS-Messenger"
+    ]
+   },
+   "title-proc": {
+    "deu": "Nachfolgelösung für den OSS-Messenger"
+   },
+   "winner-name": {
+    "deu": [
+     "Sdui GmbH"
+    ]
+   },
+   "winner-person": [
+    false
+   ]
+  },
+  {
+   "buyer-city": {
+    "mul": [
+     "Saarbrücken"
+    ]
+   },
+   "buyer-country": [
+    "DEU"
+   ],
+   "buyer-name": {
+    "deu": [
+     "Das Saarland, Ministerium für Wirtschaft, Innovation, Digitales und Energie vertreten durch das IT-Dienstleistungszentrum, dieses vertreten durch den Direktor"
+    ]
+   },
+   "classification-cpv": [
+    "48000000",
+    "48328000",
+    "72263000",
+    "72267000",
+    "48000000",
+    "48328000",
+    "72263000",
+    "72267000"
+   ],
+   "contract-conclusion-date": [
+    "2024-09-17+02:00"
+   ],
+   "contract-duration-end-date-lot": [
+    "2027-12-31+01:00"
+   ],
+   "contract-duration-start-date-lot": [
+    "2024-09-01+02:00"
+   ],
+   "contract-nature": [
+    "supplies",
+    "supplies"
+   ],
+   "framework-agreement-lot": [
+    "none"
+   ],
+   "identifier-lot": [
+    "LOT-0001"
+   ],
+   "main-classification-proc": [
+    "48000000"
+   ],
+   "place-of-performance": [
+    "DEC01",
+    "DEU",
+    "DEC01",
+    "DEU"
+   ],
+   "publication-date": "2024-10-01+02:00",
+   "publication-number": "589619-2024",
+   "title-lot": {
+    "deu": [
+     "Mobile Anwendungssoftware (App) zur Antragstellerkommunikation (ASK)"
+    ]
+   },
+   "title-proc": {
+    "deu": "Mobile Anwendungssoftware (App) zur Antragstellerkommunikation (ASK)"
+   },
+   "total-value": 1270040,
+   "total-value-cur": [
+    "EUR"
+   ],
+   "winner-name": {
+    "deu": [
+     "IBYKUS AG für Informationstechnologie"
+    ]
+   }
+  },
+  {
+   "buyer-city": {
+    "mul": [
+     "Saarbrücken"
+    ]
+   },
+   "buyer-country": [
+    "DEU"
+   ],
+   "buyer-name": {
+    "deu": [
+     "Das Saarland, Ministerium für Wirtschaft, Innovation, Digitales und Energie vertreten durch das IT-Dienstleistungszentrum, dieses vertreten durch den Direktor"
+    ]
+   },
+   "classification-cpv": [
+    "48000000",
+    "48328000",
+    "72263000",
+    "72267000",
+    "48000000",
+    "48328000",
+    "72263000",
+    "72267000"
+   ],
+   "contract-duration-end-date-lot": [
+    "2027-12-31+01:00"
+   ],
+   "contract-duration-start-date-lot": [
+    "2024-06-01+02:00"
+   ],
+   "contract-nature": [
+    "supplies",
+    "supplies"
+   ],
+   "framework-agreement-lot": [
+    "none"
+   ],
+   "identifier-lot": [
+    "LOT-0001"
+   ],
+   "main-classification-proc": [
+    "48000000"
+   ],
+   "place-of-performance": [
+    "DEC01",
+    "DEU",
+    "DEC01",
+    "DEU"
+   ],
+   "publication-date": "2024-06-21Z",
+   "publication-number": "368252-2024",
+   "title-lot": {
+    "deu": [
+     "Mobile Anwendungssoftware (App) zur Antragstellerkommunikation (ASK)"
+    ]
+   },
+   "title-proc": {
+    "deu": "Mobile Anwendungssoftware (App) zur Antragstellerkommunikation (ASK)"
+   }
+  },
+  {
+   "buyer-city": {
+    "mul": [
+     "Neunkirchen"
+    ]
+   },
+   "buyer-country": [
+    "DEU"
+   ],
+   "buyer-name": {
+    "deu": [
+     "Landesbetrieb für Straßenbau"
+    ]
+   },
+   "classification-cpv": [
+    "71000000",
+    "71000000"
+   ],
+   "contract-duration-period-lot": [
+    {
+     "unit": "MONTHS",
+     "value": "15"
+    }
+   ],
+   "contract-duration-start-date-lot": [
+    "2024-06-03+02:00"
+   ],
+   "contract-nature": [
+    "services",
+    "services"
+   ],
+   "duration-period-value-lot": [
+    "15"
+   ],
+   "framework-agreement-lot": [
+    "none"
+   ],
+   "identifier-lot": [
+    "LOT-0001"
+   ],
+   "main-classification-proc": [
+    "71000000"
+   ],
+   "place-of-performance": [
+    "DEC03",
+    "DEU",
+    "DEC03",
+    "DEU"
+   ],
+   "publication-date": "2024-04-09Z",
+   "publication-number": "208753-2024",
+   "title-lot": {
+    "deu": [
+     "Fachplaner technische Gebäudeausrüstung neu"
+    ]
+   },
+   "title-proc": {
+    "deu": "Fachplaner technische Gebäudeausrüstung neu"
+   },
+   "total-value": 91338.38,
+   "total-value-cur": [
+    "EUR"
+   ],
+   "winner-name": {
+    "deu": [
+     "GSP Ingenieure GmbH"
+    ]
+   }
+  }
+ ],
+ "timedOut": false,
+ "totalNoticeCount": 11
+}
