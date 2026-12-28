@@ -1,6 +1,6 @@
 # Public contracts ending soon: n8n workflow
 
-`contracts-ending-weekly.json` is a workflow for [n8n](https://n8n.io). Once a week it asks TED, the EU's official journal for public procurement, for the contract award notices of one country or region, works out when each contract ends, and keeps the service and supply contracts that end within the coming months. A contract that ends is often put out to tender again, so the list shows where a new call for tenders may be coming.
+`contracts-ending-weekly.json` is a workflow for [n8n](https://n8n.io). Once a week it asks TED, the EU's official journal for public procurement, for the contract award notices of one country or region, works out when each contract ends, and keeps the service and supply contracts that end within the coming months. A contract that ends may be put out to tender again, so the list shows where a new call for tenders may be coming.
 
 You get two things from each run:
 
@@ -105,10 +105,10 @@ Which contracts are listed:
 
 - service and supply contracts only. Works contracts (construction) are left out, and there is no setting to add them;
 - contracts that are still running and end within `months_ahead`, counted in calendar months: a run on 23 December with `months_ahead` set to 12 lists the contracts that end on or before 23 December of the next year;
-- contracts that run for at least 180 days, or are framework agreements. Short one-off jobs are rarely tendered again;
+- contracts that run for at least 180 days, or are framework agreements. Most shorter contracts are one-off jobs;
 - notices about the same contract (one per lot, or a corrected notice) are merged into one line that links to the most recent notice.
 
-The workflow reads award notices published since 1 January 2024, because older notices rarely state a duration in a usable form. Contracts below the EU value thresholds are usually not published in TED at all. Not every contract that ends is tendered again.
+The workflow reads award notices published since 1 January 2024, because older notices rarely state a duration in a usable form. Contracts below the EU value thresholds are usually not published in TED at all. Not every contract that ends is tendered again: see "What an end date tells you" in the main README.
 
 The command-line tool `contracts-ending`, which is part of the same download (see the README in the main folder), applies the same rules. Run with its option `--services-and-supplies-only`, it gives the same list: on 24 December 2026 both returned the same 179 contracts for Saarland, with the same end dates, contractor names and values.
 

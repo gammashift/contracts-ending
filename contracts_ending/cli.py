@@ -12,7 +12,7 @@ from .output import to_csv, to_json, to_table
 from .ted import DEFAULT_MAX_PAGES, DEFAULT_SINCE, MIN_DAYS, MIN_INTERVAL, PAGE_SIZE, TedClient, TedError, find_contracts
 
 DESCRIPTION = """\
-Find public contracts that are about to end, and are therefore likely to be put out to tender again.
+Find public contracts that are about to end, and that the buyer may therefore put out to tender again.
 
 The list is made from the contract award notices in TED, the EU's procurement journal
 (https://ted.europa.eu), read through its public search API. No key or login is needed."""
@@ -86,7 +86,7 @@ def build_parser() -> argparse.ArgumentParser:
                         help="Leave out construction works; list services and supplies only.")
     parser.add_argument("--include-short", action="store_true",
                         help="Also list contracts that run for less than %d days and are not framework agreements. "
-                             "They are left out by default, because a one-off job is rarely tendered again." % MIN_DAYS)
+                             "They are left out by default: most of them are one-off jobs." % MIN_DAYS)
     parser.add_argument("--since", default=DEFAULT_SINCE.isoformat(), metavar="DATE",
                         help="Read the award notices published since this day, written as YYYY-MM-DD. Default: %s. "
                              "Older notices rarely state when a contract ends." % DEFAULT_SINCE.isoformat())

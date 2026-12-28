@@ -3,7 +3,7 @@
 It speaks the Model Context Protocol over stdio and is built with the official `mcp` Python SDK, which is an
 optional extra of this package and needs Python 3.10 or newer:
 
-    pip install "contracts-ending[mcp] @ https://gammashift.lu/tools/contracts-ending-0.1.1.zip"
+    pip install "contracts-ending[mcp] @ https://gammashift.lu/tools/contracts-ending-0.1.2.zip"
     contracts-ending-mcp            (or: python -m contracts_ending.mcp_server)
 
 The server class of the SDK is called MCPServer in mcp 2.x and FastMCP in mcp 1.x; both work here.
@@ -110,8 +110,8 @@ List public contracts in one European country that are about to end, soonest fir
 
 What the data is: contract award notices from TED (Tenders Electronic Daily), the EU's official procurement \
 journal. An award notice says who won a public contract and, often, how long the contract runs. A contract that \
-ends soon is likely to be put out to tender again, so the list shows where new tenders can be expected. It is \
-not a list of open tenders.
+ends soon may be put out to tender again, so the list shows where a new tender may follow. It is not a list of \
+open tenders, and an end date is not a forecast: say "may", not "will".
 
 What to tell the user:
 - End dates can be estimates. If "end_is_estimate" is true, the notice states no end date: the date was worked \

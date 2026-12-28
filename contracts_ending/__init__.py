@@ -2,6 +2,6 @@
 from .ted import (Result, TedClient, TedError, build_query, ending_soon, find_contracts, is_organisation,
                   notice_url, parse_notice)
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 __all__ = ["Result", "TedClient", "TedError", "build_query", "ending_soon", "find_contracts", "is_organisation",
            "notice_url", "parse_notice", "__version__"]

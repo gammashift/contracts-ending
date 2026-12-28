@@ -1,26 +1,26 @@
 # contracts-ending
 
-`contracts-ending` finds public contracts in the EU that are about to end and are therefore likely to be put out to tender again. It reads the contract award notices in [TED](https://ted.europa.eu), the EU's procurement journal, through TED's public search API (no key, no login), and works out when each contract ends.
+`contracts-ending` finds public contracts in the EU that are about to end, and that the buyer may therefore put out to tender again. It reads the contract award notices in [TED](https://ted.europa.eu), the EU's procurement journal, through TED's public search API (no key, no login), and works out when each contract ends.
 
 It is a command-line tool, a small Python library and an MCP server for AI assistants. The core uses the Python standard library only and runs on Python 3.9 or newer.
 
 ## Install
 
 ```
-pip install https://gammashift.lu/tools/contracts-ending-0.1.1.zip
+pip install https://gammashift.lu/tools/contracts-ending-0.1.2.zip
 ```
 
 The package is distributed as a zip file from <https://gammashift.lu/tools/>; the source is at <https://github.com/gammashift/contracts-ending>. This installs the command `contracts-ending` and the Python package `contracts_ending`; `python -m contracts_ending` does the same as the command. Nothing else is installed with it.
 
-Every version is a tag in the repository (this one is `v0.1.1`; what changed is listed under [Changes](#changes)). The same zip file is attached to the [release](https://github.com/gammashift/contracts-ending/releases/tag/v0.1.1), and the release notes give its SHA-256, so you can check the file before you install it:
+Every version is a tag in the repository (this one is `v0.1.2`; what changed is listed under [Changes](#changes)). The same zip file is attached to the [release](https://github.com/gammashift/contracts-ending/releases/tag/v0.1.2), and the release notes give its SHA-256, so you can check the file before you install it:
 
 ```
-curl -LO https://gammashift.lu/tools/contracts-ending-0.1.1.zip
-shasum -a 256 contracts-ending-0.1.1.zip    # compare with the value in the release notes
-pip install ./contracts-ending-0.1.1.zip
+curl -LO https://gammashift.lu/tools/contracts-ending-0.1.2.zip
+shasum -a 256 contracts-ending-0.1.2.zip    # compare with the value in the release notes
+pip install ./contracts-ending-0.1.2.zip
 ```
 
-Or install from the tag itself: `pip install "git+https://github.com/gammashift/contracts-ending@v0.1.1"`.
+Or install from the tag itself: `pip install "git+https://github.com/gammashift/contracts-ending@v0.1.2"`.
 
 ## Command line
 
@@ -175,7 +175,7 @@ Output on 23 December 2026:
 The package contains a [Model Context Protocol](https://modelcontextprotocol.io) server, so that an AI assistant can look these contracts up itself. It runs locally over stdio, is built with the official `mcp` Python SDK, and is an optional extra that needs Python 3.10 or newer:
 
 ```
-pip install "contracts-ending[mcp] @ https://gammashift.lu/tools/contracts-ending-0.1.1.zip"
+pip install "contracts-ending[mcp] @ https://gammashift.lu/tools/contracts-ending-0.1.2.zip"
 ```
 
 It offers two tools:
@@ -196,7 +196,7 @@ The tool descriptions tell the assistant what the data is, that end dates can be
       "command": "uvx",
       "args": [
         "--from",
-        "contracts-ending[mcp] @ https://gammashift.lu/tools/contracts-ending-0.1.1.zip",
+        "contracts-ending[mcp] @ https://gammashift.lu/tools/contracts-ending-0.1.2.zip",
         "contracts-ending-mcp"
       ]
     }
@@ -209,7 +209,7 @@ Then quit Claude Desktop completely and start it again. If it does not find `uvx
 **Claude Code.**
 
 ```
-claude mcp add contracts-ending -- uvx --from "contracts-ending[mcp] @ https://gammashift.lu/tools/contracts-ending-0.1.1.zip" contracts-ending-mcp
+claude mcp add contracts-ending -- uvx --from "contracts-ending[mcp] @ https://gammashift.lu/tools/contracts-ending-0.1.2.zip" contracts-ending-mcp
 ```
 
 After that you can ask, for example: "Which IT contracts in Saarland end in the next six months, and who holds them?"
@@ -230,10 +230,18 @@ A notice can cover several lots that end on different days. `end_dates` holds al
 
 The date is the end of the term stated in the award notice. `renewals` gives the highest number of renewals a lot allows, as stated in the notice; a renewal or an extension moves the real end, and a contract can also be ended early. Later modification notices are not read. Treat the list as a place to start looking, and open the notice (`url`) before you rely on a date.
 
+## What an end date tells you
+
+An end date says when the stated term of a contract runs out. It does not say that a new tender will follow.
+
+We checked this on the award notices of four regions (Saarland, Rhineland-Palatinate, Lorraine, Wallonia) and of the EU institutions in Luxembourg, published from 2024 to 2026. For contracts of nine months to two years that ended in 2025, we asked how often a contract of the same kind (the same CPV group) from the same buyer started within 90 days of the end date, and compared that with the six months before and the six months after that span. The answer was about a third of the contracts in each case: the difference was within what chance produces, whichever way we told buyers apart (by registration number, by name, or by both). Contracts that run longer could not be checked, because they end after the period our notices cover.
+
+So read a line of the list as "this buyer has this need covered until then, and by whom", and look at what else the buyer has bought before you plan around a date. The check has limits of its own: it sees only what is published in TED, it cannot tell whether a later contract really replaces an earlier one, and it covers four regions.
+
 ## What is listed and what is left out
 
 - A contract is listed when at least one of its lots ends between today and the end of the period.
-- Contracts that run for less than 180 days and are not framework agreements are left out, because a one-off job (a delivery, a building phase) is rarely tendered again. `--include-short` lists them.
+- Contracts that run for less than 180 days and are not framework agreements are left out: most of them are one-off jobs (a delivery, a building phase). `--include-short` lists them.
 - The same contract often appears in several notices: one per lot, or a notice that corrects an earlier one. Notices with the same buyer, the same subject and the same end date become one line. The line shows the latest notice and the contractors of all of them.
 - `value` is the total value the notice states, for all lots together. Values below 1,000 are treated as fillers and left empty: notices often carry 0, 0.01 or 1 where no value is published.
 - Subjects, buyer names and contractor names are given as the buyer wrote them, in the buyer's language. Line breaks and control characters are removed. In CSV, a text that starts with `=`, `+`, `-` or `@` gets a leading apostrophe, so that a spreadsheet does not read it as a formula.
@@ -245,7 +253,7 @@ The date is the end of the term stated in the award notice. `renewals` gives the
 - **TED is not all public procurement.** It carries the notices that must be published at European level, which are mostly contracts above the EU thresholds. Smaller contracts are published nationally and are not here.
 - **What "country" means.** A contract is listed under a country when it is performed there or, if its notice names no place of performance (it gives none, or says "anywhere"), when the buyer is based there; `buyer_country` says where the buyer is. A region always means the place of performance, so a notice that names no place is not found under any region.
 - **The page limit.** With the default of 40 requests the tool reads the newest 10,000 matching notices. If more match, the list is incomplete and the tool says so.
-- **A contract that ends is not a tender.** The buyer may renew it, extend it, do the work itself or stop buying. The list shows where a new tender is likely, not where one is open.
+- **A contract that ends is not a tender.** The buyer may renew it, extend it, do the work itself or stop buying. The list shows where a new tender may follow, not where one is open; see [What an end date tells you](#what-an-end-date-tells-you).
 
 ## Privacy
 
@@ -285,6 +293,12 @@ python3 -m unittest
 The tests need no network and no extra packages. They use one saved answer of the API (`tests/fixtures/`) and cover the reading of dates and durations, the rule for contractor names, the merging of duplicates, the months filter, the three output formats and the handling of errors and retries. The names in the tests are invented.
 
 ## Changes
+
+**0.1.2** (28 December 2026)
+
+- Wording only: the tool no longer says that a contract about to end is "likely" to be tendered again. The description of the command, of the MCP tool and of the n8n workflow now say "may", and the README has a new section, [What an end date tells you](#what-an-end-date-tells-you), with the result of our own check.
+- The n8n workflow file differs from 0.1.1 in one sentence of its note. There is no need to import it again.
+- Nothing else changed: the options, the fields of the output and the MCP tools are the same as in 0.1.1.
 
 **0.1.1** (24 December 2026)
 

@@ -516,8 +516,8 @@ def ending_soon(contracts: Iterable[Dict[str, Any]], months: int = 12, today: Op
 
     - A contract counts as running if at least one of its lots ends today or later. Its end is the next of
       these dates.
-    - A contract that runs for less than 180 days and is not a framework agreement is left out: a one-off job
-      is rarely tendered again. include_short=True keeps it.
+    - A contract that runs for less than 180 days and is not a framework agreement is left out: most of these
+      are one-off jobs. include_short=True keeps it.
     - The same contract often appears in several notices (one per lot, or a corrected notice). Notices with the
       same buyer, subject and end date become one line: the latest notice, with the contractors of all of them.
     """
