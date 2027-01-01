@@ -320,7 +320,13 @@ The code is under the MIT licence (see `LICENSE`).
 
 If you want the result rather than the tool: Gamma Shift publishes a free list of public contracts that are about to end, updated daily, for the Greater Region and the EU institutions in Luxembourg, at <https://gammashift.lu/data/public-contracts-ending/>, with a page for each area and each sector, for example [IT and telecoms](https://gammashift.lu/data/public-contracts-ending/it-telecoms/).
 
-Other countries, regions or sectors, a daily file or an alert when a contract enters your window can be ordered from hello@gammashift.lu: from EUR 49 for a one-off file and from EUR 29 a month for a daily file or an alert. You get a free sample and a written quote first.
+Ready-made Excel and CSV files (with free samples and a 14-day refund policy) are available immediately on our [offers page](https://gammashift.lu/offers/):
+
+- **Next 12 months, Greater Region (Excel + CSV, EUR 19)**: <https://gammashift.lu/go/shop-year>
+- **Full multi-year list, Greater Region (Excel + CSV, EUR 49)**: <https://gammashift.lu/go/shop>
+- **Single-bidder competition tables (Excel + CSV, EUR 19)**: <https://gammashift.lu/go/shop-competition>
+
+Other countries, regions, sectors or official sources, a daily file or an alert when a contract enters your window can be requested directly through our [request form](https://gammashift.lu/?need=source&freq=once#contact) or at hello@gammashift.lu: from EUR 49 for a one-off file and from EUR 29 a month for a daily file or an alert. You get a free sample and a written quote first.
 
 ## Questions and corrections
 
